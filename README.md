@@ -124,13 +124,30 @@ Planning
 Creativity
 Communication
 Generalization
-Problem solving
-Adaptation
-Understanding context
-An AGI system would need to combine many of these capabilities reliably.
-One of the biggest challenges is generalization.
-Suppose an AI learns how to solve thousands of programming problems. Does that mean it can automatically learn electrical engineering?
-Not necessarily.
+Problem solving/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     TreeNode *left;
+ *     TreeNode *right;
+ *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+ * };
+ */
+class Solution {
+public:
+    TreeNode* sortedArrayToBST(vector<int>& nums) {
+        auto dfs = [&](this auto&& dfs, int l, int r) -> TreeNode* {
+            if (l > r) {
+                return nullptr;
+            }
+            int mid = (l + r) >> 1;
+            return new TreeNode(nums[mid], dfs(l, mid - 1), dfs(mid + 1, r));
+        };
+        return dfs(0, nums.size() - 1);
+    }
+};
 Human beings can often take an idea learned in one domain and apply it somewhere completely different. This ability to transfer knowledge is one of the characteristics researchers are trying to understand and reproduce in increasingly capable AI systems.
 ﻿
 AGI Will Need More Than a Powerful Model
