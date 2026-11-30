@@ -664,10 +664,30 @@ Cloud environments face several cybersecurity risks:
 **5. Insecure APIs:** Cloud services frequently communicate through application programming interfaces (APIs). Weak authentication or security vulnerabilities in these interfaces can expose systems to attacks.
 
 **6. Insider Threats:** Employees or other authorized users may accidentally or deliberately misuse their access privileges.
-
-## Essential Cloud Cybersecurity Practices
-
-Organizations can improve cloud security by implementing the following practices:
+/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     TreeNode *left;
+ *     TreeNode *right;
+ *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+ * };
+ */
+class Solution {
+public:
+    TreeNode* sortedArrayToBST(vector<int>& nums) {
+        auto dfs = [&](this auto&& dfs, int l, int r) -> TreeNode* {
+            if (l > r) {
+                return nullptr;
+            }
+            int mid = (l + r) >> 1;
+            return new TreeNode(nums[mid], dfs(l, mid - 1), dfs(mid + 1, r));
+        };
+        return dfs(0, nums.size() - 1);
+    }
+};mplementing the following practices:
 
 **1. Strong Authentication:** Use multi-factor authentication (MFA), strong passwords, and secure identity management to prevent unauthorized access.
 
